@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f5f2ee;
+  --color-oxblood: #521f2b;
+  --color-bronze: #b58c6a;
+  --font-display: "DM Serif Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", Arial, sans-serif;
+}
+
+@font-face {
+  font-family: "DM Serif Display";
+  src: url("./fonts/DMSerifDisplay.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("./fonts/PlusJakartaSans.ttf") format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-oxblood);
+    font-family: var(--font-sans);
+  }
+}
