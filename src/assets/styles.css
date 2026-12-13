@@ -29,3 +29,74 @@
     font-family: var(--font-sans);
   }
 }
+
+.wrap {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(22px, 4vw, 42px);
+}
+
+.brand, .heading {
+  font-family: var(--font-display);
+  line-height: 1.1;
+}
+
+.brand {
+  font-size: clamp(1.2rem, 2.1vw, 1.9rem);
+  letter-spacing: .065em;
+  text-transform: uppercase;
+}
+
+header .brand {
+  max-width: calc(100% - 112px);
+}
+
+.heading {
+  font-size: clamp(1.85rem, 3vw, 2.7rem);
+}
+
+.room {
+  position: relative;
+  aspect-ratio: 1.41;
+  background: url('./images/hero-room.png') center / cover;
+}
+
+/* Scale the frame with the room so it stays above the console. */
+.room img {
+  position: absolute;
+  width: 65%;
+  top: 15%;
+  left: 17.5%;
+}
+
+.framed {
+  border: clamp(4px, .65vw, 10px) ridge #a47a4d;
+  box-shadow: 0 8px 18px #2413094d;
+}
+
+.credit {
+  font-size: .75rem;
+  line-height: 1.6;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+footer a:hover { text-decoration: underline; }
+button:enabled { cursor: pointer; }
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -10rem;
+  background: var(--color-paper);
+  padding: 1rem;
+  z-index: 1;
+}
+
+.skip:focus { top: 1rem; }
+
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--color-paper);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px var(--color-oxblood);
+}
