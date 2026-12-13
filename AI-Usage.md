@@ -56,3 +56,19 @@ These prompts are from the original design and setup record. The broader request
 
 > Red. Make all white text on red background Bolded and if on buttons, centered vertically and horizontally. Do not forget to Source each artwork on mobile. Same on desktop. Make the curated collection images larger but give as much padding around them as now. The pause 2 seconds button on gallery page change to pause icon. More space between add to cart and save for later link. Place wall preview and back to gallery buttons above presentation.
 
+### Stage 2 keyboard and external link review
+
+- Commit reference — [Use the actual commit message if committing separately, or keep this under the existing Stage 2 entry.]
+- Work and AI assistance — ChatGPT reproduced the open menu remaining visible after Tab left the header. It updated SiteHeader.vue to close the menu when focus leaves the header and HomePage.vue to open museum credits in new tabs with an external link indicator and screen reader notice.
+- AI testing — The Vite build passed. In Chromium at 390px with and without touch emulation, Escape restored button focus from each original menu link. The menu was closed by the time focus reached the first museum credit. All four credits opened separate tabs with simulated museum responses. The exact state of my Chrome DevTools session was not observed.
+- My evaluation — works! [Record your browser retest and what you kept or changed.]
+
+#### Debugging prompts
+
+> during this check, i noticed: *** [x] At phone width, open the menu, Tab to a link and press Escape. Check that focus returns to the button. NOTE: Does NOT return to the button.
+
+> it stays focused on the last item i've tabbed to and will respond to enter (and sends me to another page - which we need to open another tab, not pull them away from our website) but will not escape. i am using **Chrome's mobile device emulator ** through inspect
+
+> before applying the fix, i went through the provided checklist again in the chat. also, we need to find another middle photo, preferably from a different artist than the other two and has more color. also, i didnt think we had an ABOUT page or contact in our main navigation ... just Home Gallery and Cart... (no about, and only contact down at the bottom of that page). tabbing beyond contact goes to Find your collection button instead of menu closing. let me know of any other fixes before i download again.
+
+ChatGPT consolidated the earlier fix with the navigation correction and selected Claude Monet’s Water Lilies (Agapanthus) from the existing museum assets. It verified the museum record, updated the image, credit, alternative text and introduction, and removed the About links and header Contact link. It checked the Vite build, layout at five widths, Escape on Home and Gallery, Tab to Find your collection with the menu closed, and new-tab handling for all four credits using simulated museum responses.

@@ -1,6 +1,6 @@
 <script>
 import magnolia from '../assets/images/magnolia.jpg'
-import harbor from '../assets/images/harbor-scene.jpg'
+import waterLilies from '../assets/images/water-lilies.jpg'
 import pantheon from '../assets/images/pantheon.jpg'
 
 export default {
@@ -13,8 +13,8 @@ export default {
           image: magnolia, alt: 'White magnolia blossom with three green leaves on ivory paper.',
         },
         {
-          id: '1934.125', title: 'Harbor Scene', artist: 'Mary Altha Nims',
-          image: harbor, alt: 'Sailing boats and a steamship reflected in calm harbour water.',
+          id: '1960.81', title: 'Water Lilies (Agapanthus)', artist: 'Claude Monet',
+          image: waterLilies, alt: 'Pale water lilies float among violet, blue and green reflections on a pond.',
         },
         {
           id: '1922.5', title: 'Views of Rome: The Pantheon', artist: 'Giovanni Battista Piranesi',
@@ -40,9 +40,9 @@ export default {
     <div class="room">
       <img class="framed" src="../assets/images/pantheon.jpg" width="900" height="626"
         alt="Piranesi’s Pantheon framed above a stone console beside a vase of red branches." />
-      <a class="credit absolute right-2 bottom-2 max-w-[95%] bg-paper px-2 py-1"
+      <a target="_blank" rel="noopener noreferrer" class="credit absolute right-2 bottom-2 max-w-[95%] bg-paper px-2 py-1"
         href="https://www.clevelandart.org/art/1922.5">
-        Source: The Cleveland Museum of Art · CC0<span class="sr-only"> — The Pantheon</span>
+        Source: The Cleveland Museum of Art · CC0 <span aria-hidden="true">↗</span><span class="sr-only"> — The Pantheon (opens in a new tab)</span>
       </a>
     </div>
   </section>
@@ -61,8 +61,8 @@ export default {
           <figcaption>
             <h3 class="text-lg leading-snug">{{ work.title }}</h3>
             <p class="mt-2 text-sm">{{ work.artist }}</p>
-            <a class="credit mt-3 inline-block" :href="'https://www.clevelandart.org/art/' + work.id">
-              Source: The Cleveland Museum of Art · CC0<span class="sr-only"> — {{ work.title }}</span>
+            <a target="_blank" rel="noopener noreferrer" class="credit mt-3 inline-block" :href="'https://www.clevelandart.org/art/' + work.id">
+              Source: The Cleveland Museum of Art · CC0 <span aria-hidden="true">↗</span><span class="sr-only"> — {{ work.title }} (opens in a new tab)</span>
             </a>
           </figcaption>
         </figure>
@@ -70,10 +70,10 @@ export default {
     </div>
   </section>
 
-  <section id="about" tabindex="-1" class="wrap grid gap-6 py-12 md:grid-cols-2" aria-labelledby="approach">
+  <section class="wrap grid gap-6 py-12 md:grid-cols-2" aria-labelledby="approach">
     <h2 id="approach" class="heading max-w-sm">A considered approach to collecting</h2>
     <div class="leading-7">
-      <p>Stillwell Gallery brings together fine art prints for the spaces you live in. Our collection pairs botanical studies, coastal scenes and architectural prints from The Cleveland Museum of Art.</p>
+      <p>Stillwell Gallery brings together fine art prints for the spaces you live in. Our collection pairs botanical studies, garden scenes and architectural prints from The Cleveland Museum of Art.</p>
       <a href="#gallery" class="mt-4 inline-block font-bold underline underline-offset-4">Explore the collection</a>
     </div>
   </section>

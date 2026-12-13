@@ -6,8 +6,6 @@ export default {
       links: [
         { label: 'Home', href: '#home' },
         { label: 'Gallery', href: '#gallery' },
-        { label: 'About', href: '#about' },
-        { label: 'Contact', href: '#contact' },
       ],
     }
   },
@@ -17,6 +15,12 @@ export default {
     },
     closeMenu() {
       this.menuOpen = false
+    },
+    // Let Tab continue naturally when focus leaves the header.
+    onHeaderFocusOut(event) {
+      if (!event.currentTarget.contains(event.relatedTarget)) {
+        this.closeMenu()
+      }
     },
     escapeMenu() {
       if (this.menuOpen) {
@@ -29,9 +33,10 @@ export default {
 </script>
 
 <template>
-  <header id="home" tabindex="-1" class="border-b border-bronze" @keydown.esc="escapeMenu">
+  <header id="home" tabindex="-1" class="border-b border-bronze" @keydown.esc="escapeMenu"
+    @focusout="onHeaderFocusOut">
     <div class="wrap flex flex-wrap items-center gap-3 py-5">
-      <a class="brand mr-auto" href="#home" @click="closeMenu">Stillwell Gallery</a>
+      <a class="brand mr-auto" href="#home" @focus="closeMenu" @click="closeMenu">Stillwell Gallery</a>
       <button ref="toggle" type="button" class="grid size-11 place-items-center md:hidden"
         aria-controls="navigation" :aria-expanded="menuOpen"
         :aria-label="menuOpen ? 'Close menu' : 'Open menu'" @click="toggleMenu">

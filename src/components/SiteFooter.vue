@@ -8,7 +8,6 @@
       <nav aria-label="Footer" class="flex flex-wrap gap-5 text-sm">
         <a href="#home">Home</a>
         <a href="#gallery">Gallery</a>
-        <a href="#about">About</a>
       </nav>
       <div class="text-sm">
         <h2>Contact</h2>
