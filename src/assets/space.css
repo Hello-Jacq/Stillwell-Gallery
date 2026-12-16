@@ -1,0 +1,84 @@
+.wall-tool canvas {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 62vh;
+  margin: auto;
+  touch-action: none;
+  cursor: grab;
+}
+.wall-tool canvas:active {
+  cursor: grabbing;
+}
+.wall-tool canvas:focus-visible {
+  outline: 3px solid var(--color-oxblood);
+  outline-offset: 2px;
+}
+.wall-tool input[type='range'] {
+  min-width: 0;
+  flex: 1;
+  padding: 0;
+  height: 44px;
+  accent-color: var(--color-oxblood);
+}
+.space-layout > * {
+  min-width: 0;
+}
+@media (min-width: 900px) {
+  .space-layout {
+    grid-template-columns: 1.7fr 1fr;
+  }
+}
+
+@media (min-width: 960px) {
+  header #navigation {
+    display: contents;
+  }
+  header #navigation a:nth-child(2) {
+    margin-right: auto;
+  }
+  header #navigation a:last-child {
+    margin-left: auto;
+  }
+}
+@media (min-width: 768px) and (max-width: 959px) {
+  header .brand {
+    font-size: 1.65rem;
+  }
+  header #navigation {
+    gap: 0;
+  }
+  header .wrap {
+    padding-inline: 2vw;
+    gap: 0.5rem;
+  }
+}
+.wall-tool select {
+  flex: 1;
+  min-width: 150px;
+}
+.wall-tool input[type='file'] {
+  display: none;
+}
+.wall-tool button {
+  min-height: 44px;
+}
+.space-layout .options {
+  overflow-wrap: anywhere;
+}
+.space-layout .options select {
+  text-overflow: ellipsis;
+}
+.wall-tool .paint-controls {
+  border-top: 1px solid var(--color-bronze);
+  margin-top: 0.7rem;
+}
+.paint-controls input[type='color'] {
+  padding: 2px;
+  width: 52px;
+  height: 44px;
+}
+.wall-tool canvas.marking {
+  cursor: crosshair;
+}

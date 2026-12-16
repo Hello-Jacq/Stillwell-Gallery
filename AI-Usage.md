@@ -198,3 +198,68 @@ I also reviewed responsive layouts, keyboard accessibility
 and the production build. All tested functionality worked
 as intended. I accepted the implementation without
 requiring further revisions at this stage.
+
+## Stage 5 — In Your Space
+
+Proposed commit subject — Add interactive Canvas wall preview with private photos and branded PNG export
+
+### Significant prompts
+
+> Yes, let's move on to Stage 5. What decisions do we need to make before building the ZIP? Let's see the desktop and mobile mockups directly in the chat as well.
+
+> I want to ensure my AI usage is going to be correctly attributed And not just all go with recommended. Do we have other decisions that will be Incorporated upon implementation and deployment?
+
+> 1. Money
+> 2. Ivory
+> 3. Wordmark
+> 4. Refresh or code
+> 5. Position and scale
+> 6. Offer at each step. Yes if we have time. If not, this will be done later.
+> 7. Yes. I want to include them right after transfer
+
+> Yes, you interpreted my autocorrect correctly. Go ahead and build the Stage 5 ZIP with my decisions incorporated.
+
+### Decisions and assistance
+
+I confirmed that I meant Monet and refresh or close. I chose the ivory default wall and a Stillwell wordmark on downloads. I wanted a visitor to be able to reset placement without losing their framing and size decisions. I chose to retain the photo across page sections only in the current tab's memory. I asked for optional hands-on work as time allows.
+
+### Revision after Stage 4
+
+> okay stage 4 is committed and pushed. lets move on to stage 5 with all our revisions incorporated.
+
+ChatGPT compared the existing Canvas package with the pushed Stage 4 source and adapted the routing, navigation, Gallery action and shared product controls. It wrote the Canvas code and styling, including local photo selection, surface outlining, tint, drag and keyboard controls, size and framing updates and branded PNG export. It retained the existing room presentation, Gallery spacing and cart logic. Two presets use room images and the navy wall uses Canvas drawing.
+
+Assistant checks included a Vite production build, Chromium viewport tests, all 20 curated print selections, mouse and simulated touch movement, keyboard controls, photo validation, tinting, PNG download, photo removal and refresh, the $318 configured cart and the Stage 4 cart regression tests. These are separate from my own testing.
+
+### My review and evaluation
+
+I tested the In Your Space functionality using the local
+development environment. I reviewed the wall presets, artwork
+placement, framing options, wall recolouring, image uploads,
+download functionality and shopping cart persistence.
+
+I successfully tested JPG and PNG uploads and downloaded
+previews using both preset rooms and an uploaded photograph.
+
+I identified an issue with the visual scale of the artwork
+relative to the surrounding architecture. Assuming an eight-foot
+ceiling, the displayed artwork appeared considerably larger
+than the selected print dimensions.
+
+I questioned the scaling calculations and requested that
+artwork proportions, original museum dimensions and available
+print sizes be considered in future revisions.
+
+I also explored the possibility of introducing a Made to
+Measure consultation service for custom artwork dimensions
+and arrangements.
+
+After reviewing the assignment requirements and marking
+rubric, I decided to defer these additional business features
+until after submission. The existing Canvas functionality
+provides an interactive visual approximation of artwork
+placement, rather than a dimensionally calibrated architectural
+representation.
+
+I accepted the Stage 5 implementation for the purposes of
+this assignment, with the scaling limitation documented.

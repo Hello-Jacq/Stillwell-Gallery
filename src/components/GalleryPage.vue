@@ -72,7 +72,7 @@ export default {
         <p class="text-sm my-2 description">{{ art.description }}</p>
         <p class="mt-auto mb-4 text-sm font-semibold">From ${{ art.price }} USD</p>
         <div class="grid grid-cols-2 gap-3 w-full">
-          <a class="btn outline-btn" :href="'#home/' + art.room + '/' + art.view">Wall preview</a>
+          <a class="btn outline-btn" :href="'#space/' + art.number">Wall preview</a>
           <button class="btn" @click="$emit('select', art)">Choose options</button>
         </div>
       </article>

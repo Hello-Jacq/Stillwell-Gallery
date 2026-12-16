@@ -8,6 +8,7 @@ export default {
       links: [
         { label: 'Home', href: '#home' },
         { label: 'Gallery', href: '#gallery' },
+        { label: 'In Your Space', href: '#space' },
       ],
     }
   },

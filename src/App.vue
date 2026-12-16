@@ -1,5 +1,6 @@
 <script>
 import './assets/shop.css'
+import './assets/space.css'
 import SiteHeader from './components/SiteHeader.vue'
 import HomePage from './components/HomePage.vue'
 import SiteFooter from './components/SiteFooter.vue'
@@ -13,6 +14,7 @@ import { restore, storageKey, unitPrice, keyOf } from './data/shop'
 const titles = {
   home: 'Home',
   gallery: 'Gallery',
+  space: 'In Your Space',
   discover: 'Discover more artwork',
   cart: 'Your Cart',
   checkout: 'Review your order',
@@ -34,6 +36,8 @@ export default {
       roomId: '',
       side: 0,
       selected: null,
+      previewArt: null,
+      previewOptions: null,
       cart: [],
       receipt: null,
       warning: '',
@@ -84,6 +88,14 @@ export default {
       this.$refs.detail?.close()
       this.page = Object.hasOwn(titles, route) ? route : 'home'
       if (route === 'museum' || (route === 'gallery' && id === 'discover')) this.page = 'discover'
+      if (this.page === 'space') {
+        this.previewArt =
+          prints.find((item) => item.number === id) ||
+          prints.find((item) => item.number === '1960.81')
+        if (this.previewOptions?.number !== this.previewArt.number) this.previewOptions = null
+      } else {
+        this.previewOptions = null
+      }
       if (route === 'confirmed' && !this.receipt) this.page = 'cart'
       this.roomId = rooms.some((room) => room.id === id) ? id : ''
       this.side = side === '1' ? 1 : 0
@@ -93,6 +105,10 @@ export default {
           this.$refs.main.focus({ preventScroll: true })
           window.scrollTo(0, 0)
         })
+    },
+    preview(options) {
+      this.previewOptions = { ...options }
+      location.hash = 'space/' + options.number
     },
     show(art) {
       this.selected = art
@@ -157,6 +173,17 @@ export default {
     <HomePage v-if="page === 'home'" :room-id="roomId || 'drawing'" :side="side" @select="show" />
     <GalleryPage v-else-if="page === 'gallery'" :filter="roomId" @select="show" />
     <MuseumSearch v-else-if="page === 'discover'" @select="show" />
+    <section v-else-if="page === 'space'" class="wrap py-6">
+      <h1 class="heading text-center">In Your Space</h1>
+      <a href="#gallery" class="inline-block py-4 underline">← Back to Gallery</a>
+      <ProductPage
+        :key="previewArt.number"
+        :art="previewArt"
+        page="space"
+        :initial="previewOptions"
+        @add="add"
+      />
+    </section>
     <section class="wrap py-16 text-center" v-else-if="page === 'confirmed' && receipt">
       <h1 class="heading">Order confirmed</h1>
       <p class="my-5">
@@ -217,6 +244,7 @@ export default {
       :art="selected"
       :page="page"
       @add="add"
+      @preview="preview"
       @close="$refs.detail.close()"
     />
   </dialog>

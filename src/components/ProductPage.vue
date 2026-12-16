@@ -1,23 +1,34 @@
 <script>
+import WallCanvas from './WallCanvas.vue'
+import { prints } from '../data/catalogue'
 import QuantityControl from './QuantityControl.vue'
 import { sizes, frames, mats, unitPrice } from '../data/shop'
 export default {
-  components: { QuantityControl },
-  props: { art: Object, page: String },
-  emits: ['add', 'close'],
+  components: { QuantityControl, WallCanvas },
+  props: { art: Object, page: String, initial: Object },
+  emits: ['add', 'close', 'preview'],
   data() {
     return {
+      prints,
       sizes,
       frames,
       mats,
-      size: sizes[0],
-      presentation: 'Print only',
-      mat: 'Warm Ivory',
-      frame: 'Dark Walnut',
-      quantity: 1,
+      size: this.initial?.size ?? (this.page === 'space' ? sizes[1] : sizes[0]),
+      presentation: this.initial?.presentation ?? (this.page === 'space' ? 'Framed' : 'Print only'),
+      mat: this.initial?.mat ?? 'Warm Ivory',
+      frame: this.initial?.frame ?? 'Dark Walnut',
+      quantity: this.initial?.quantity ?? 1,
     }
   },
+  methods: {
+    changePrint(number) {
+      location.hash = 'space/' + number
+    },
+  },
   computed: {
+    inSpace() {
+      return this.page === 'space'
+    },
     framed() {
       return this.presentation === 'Framed'
     },
@@ -45,22 +56,36 @@ export default {
 }
 </script>
 <template>
-  <div class="product-body">
-    <div class="artwork-panel">
+  <div :class="inSpace ? 'space-layout grid gap-7 lg:gap-12' : 'product-body'">
+    <WallCanvas v-if="inSpace" :art="art" :selection="selection" />
+    <div v-else class="artwork-panel">
       <div class="studio">
         <div :class="framed ? 'frame-preview' : 'bare'" :style="framed ? style : {}">
           <img :src="art.image" :alt="art.description || art.title" />
         </div>
       </div>
-      <a
+      <button
         v-if="art.room"
-        class="btn outline-btn mt-4"
-        @click="$emit('close')"
-        :href="'#home/' + art.room + '/' + art.view"
-        >Wall preview</a
+        class="btn outline-btn mt-4 w-full"
+        @click="$emit('preview', selection)"
       >
+        Wall preview
+      </button>
     </div>
     <div class="information options">
+      <div v-if="inSpace" class="mb-5">
+        <label for="pick" class="font-semibold">Change print</label>
+        <select
+          id="pick"
+          class="block w-full mt-2"
+          :value="art.number"
+          @change="changePrint($event.target.value)"
+        >
+          <option v-for="item in prints" :key="item.number" :value="item.number">
+            {{ item.title }}
+          </option>
+        </select>
+      </div>
       <h2 id="detail-title" class="heading">{{ art.title }}</h2>
       <p class="my-2">{{ art.artist }}</p>
       <template v-if="art.room">
@@ -138,7 +163,7 @@ export default {
         <button class="btn w-full" @click="$emit('add', selection)">Add to Cart</button>
       </template>
       <p v-else class="my-6">Available for viewing only.</p>
-      <button class="back" @click="$emit('close')">
+      <button v-if="!inSpace" class="back" @click="$emit('close')">
         {{
           page === 'home'
             ? 'Back to room'
@@ -147,7 +172,7 @@ export default {
               : 'Back to Gallery'
         }}
       </button>
-      <details>
+      <details class="mt-3">
         <summary>Artwork details</summary>
         <p>Cleveland Museum of Art</p>
         <p>Accession {{ art.number }}</p>
