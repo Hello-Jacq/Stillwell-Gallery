@@ -80,7 +80,7 @@ The room is a previously generated background. The artwork is separate. The appr
 - [x] Check for horizontal scrolling and text clipping at narrow widths and 200% browser zoom.
 - [x] Stop Vite, run `npm run build`, then `npm run preview`. Open the printed preview address and repeat the key checks. Stop with Ctrl+C.
 - [x] Complete your Stage 2 evaluation in `AI-Usage.md`. Add any further significant prompts, including debugging. Use the exact commit message as the reference.
-- [ ] Review `git status` and VS Code Source Control. Stage only the intended source, images, README and AI log. Keep ZIPs, node_modules and dist out of the commit.
+- [x] Review `git status` and VS Code Source Control. Stage only the intended source, images, README and AI log. Keep ZIPs, node_modules and dist out of the commit.
 
 Suggested message — `Build responsive homepage, header, footer and Vue navigation`
 

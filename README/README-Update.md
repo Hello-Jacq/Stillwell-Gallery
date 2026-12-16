@@ -15,8 +15,8 @@ HomePage.vue now features Mary Altha Nims, Claude Monet and Giovanni Battista Pi
 
 ### Retest at phone width
 
-- [ ] Open the menu. Tab to Home and press Escape. Check that the button has a focus outline. Repeat from Gallery.
-- [ ] Open the menu. Tab through Home and Gallery. The next Tab closes the menu and focuses Find your collection.
-- [ ] Press Enter on Find your collection. The page moves to the collection in the same tab.
-- [ ] Check the new middle artwork and all four source links. Each should open the matching museum page in a new tab.
-- [ ] Check wider screens, the footer contact and the production build with `npm run build`.
+- [ x] Open the menu. Tab to Home and press Escape. Check that the button has a focus outline. Repeat from Gallery.
+- [x] Open the menu. Tab through Home and Gallery. The next Tab closes the menu and focuses Find your collection.
+- [ x] Press Enter on Find your collection. The page moves to the collection in the same tab.
+- [x] Check the new middle artwork and all four source links. Each should open the matching museum page in a new tab.
+- [x] Check wider screens, the footer contact and the production build with `npm run build`.
