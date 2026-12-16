@@ -17,6 +17,7 @@ function cleanRecord(row) {
   }
 }
 export default {
+  emits: ['select'],
   data() {
     return { term: '', results: [], loading: false, message: '', controller: null }
   },
@@ -49,12 +50,12 @@ export default {
         if (!response.ok) throw new Error('Museum unavailable')
         const body = await response.json()
         if (!Array.isArray(body?.data)) throw new Error('Unexpected response')
-        this.results = body.data.map(cleanRecord).filter(Boolean)
+        this.results = body.data.map(cleanRecord).filter(Boolean).slice(0, 12)
         this.message = this.results.length
-          ? 'Showing ' + this.results.length + ' museum results for “' + query + '”.'
+          ? 'Showing ' + this.results.length + ' results for “' + query + '”.'
           : 'No eligible images found. Try another artist or keyword.'
       } catch {
-        this.message = 'The museum could not be reached. Try again or browse our collection.'
+        this.message = 'Live search is unavailable. Try again or browse The Collection.'
       } finally {
         clearTimeout(timer)
         this.loading = false
@@ -63,34 +64,27 @@ export default {
   },
 }
 </script>
+
 <template>
-  <section class="wrap py-10 text-center">
-    <h1 class="heading">Museum search</h1>
-    <p class="my-4">
-      Discover CC0 works at the Cleveland Museum of Art. Only the 20 prints in
-      <a href="#gallery" class="credit">our collection</a> are offered by Stillwell.
-    </p>
-    <form class="mx-auto flex max-w-xl flex-wrap gap-3" @submit.prevent="search">
-      <label class="sr-only" for="museum">Artist or keyword</label>
+  <section class="wrap py-9 text-center">
+    <h1 class="heading">Discover more artwork</h1>
+    <p class="my-4">Search by artist or subject. These works are for viewing only.</p>
+    <a class="credit" href="#gallery">Back to The Collection</a>
+    <form class="mx-auto mt-6 flex max-w-xl flex-wrap gap-3" @submit.prevent="search">
+      <label class="sr-only" for="query">Artist or keyword</label>
       <input
-        id="museum"
+        id="query"
         type="search"
         maxlength="100"
         placeholder="Try Monet or sailboats"
         class="min-w-0 grow"
         v-model="term"
       />
-      <button class="btn" :disabled="loading">Search</button>
+      <button class="btn px-6" :disabled="loading">Search</button>
     </form>
-    <p role="status" class="py-5">{{ loading ? 'Searching the museum…' : message }}</p>
+    <p role="status" class="py-5">{{ loading ? 'Searching…' : message }}</p>
     <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-      <a
-        v-for="work in results"
-        :key="work.number"
-        :href="work.source"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
+      <button v-for="work in results" :key="work.number" @click="$emit('select', work)">
         <img
           :src="work.image"
           alt=""
@@ -98,10 +92,8 @@ export default {
           loading="lazy"
           @error="$event.target.hidden = true"
         />
-        <h2 class="font-display text-xl underline">{{ work.title }}</h2>
-        <p>{{ work.artist }}</p>
-        <small>CC0 · Cleveland Museum of Art ↗<span class="sr-only"> opens in a new tab</span></small>
-      </a>
+        <span class="block font-display text-xl">{{ work.title }}</span>{{ work.artist }}
+      </button>
     </div>
   </section>
 </template>

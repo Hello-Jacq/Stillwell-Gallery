@@ -110,3 +110,28 @@ museum references while maintaining assignment compliance.
 
 I decided to address these design discrepancies in a
 separate revision before implementing the shopping cart.
+
+### Stage 3.1 • Design review and correction
+
+Proposed combined commit reference — Add interactive rooms and searchable gallery with on-site artwork details
+
+Significant prompts
+
+> dont like it - i want to be immersive.
+> instead of being separated by a dot, have the title then the artists name on separate lines
+> I want to keep them on my page as much as possible and dont want them to go to the museum. i want minimal (only necessary for legal use for commercial purposes and assignment requirements). link in product view? want it as far from the homepage and gallery as allowed. Certainly dont put it in our header. Review and confirm all design choices and abide by those unless we are missing an assignment requirement.
+> kind of... dont underline the artwork names. the page looks less refined than our mocks... review and report discrepancies. I want what we spent good time choosing.
+
+> yes, lets continue : review the current Gallery and Product View screenshots next, consolidate all discrepancies, and then prepare one coordinated Stage 3.1 correction.
+
+My evaluation of Stage 3 — I reviewed the homepage on my laptop and rejected the ivory side margins, the dot between title and artist, the underlined artwork names and the prominent museum navigation. I asked for a comparison against our selected mockups and the instructor's requirements.
+
+AI assistance — ChatGPT compared the Stage 3 implementation with the design references, reviewed the assignment and Cleveland's open-access policy, rendered Gallery and Product View from the ZIP, and prepared seven Vue/CSS replacement files. ChatGPT retained catalogue descriptions and prices for REQ-008, used the Stage 4 print price schedule, moved discovery inside Gallery and tested the changes in Chromium. The live Vite proxy could not reach the upstream host in that test environment. ChatGPT used captured API data to check the results interface.
+
+My review of the changes — all took place inside chatgpt this round.
+
+Additional prompt
+
+> nav buttons on mobile should still be centered  (not at the bottom), i thought our footer was red wasnt it?
+
+I identified two differences in the mobile screenshot. ChatGPT restored the oxblood footer with ivory text, centred the arrows vertically and used narrow visual controls beside the outer frames on two walls.

@@ -1,12 +1,12 @@
 <script>
 export default {
+  props: { page: String },
   data() {
     return {
       menuOpen: false,
       links: [
         { label: 'Home', href: '#home' },
         { label: 'Gallery', href: '#gallery' },
-        { label: 'Museum search', href: '#museum' },
       ],
     }
   },
@@ -42,7 +42,9 @@ export default {
     @focusout="onHeaderFocusOut"
   >
     <div class="wrap flex flex-wrap items-center gap-3 py-5">
-      <a class="brand mr-auto" href="#home" @focus="closeMenu" @click="closeMenu">Stillwell Gallery</a>
+      <a class="brand mr-auto" href="#home" @focus="closeMenu" @click="closeMenu"
+        >Stillwell Gallery</a
+      >
       <button
         ref="toggle"
         type="button"
@@ -74,6 +76,7 @@ export default {
           v-for="link in links"
           :key="link.href"
           :href="link.href"
+          :aria-current="link.href === '#' + page ? 'page' : undefined"
           @click="closeMenu"
           class="border-b-2 border-transparent px-3 py-3 text-sm font-semibold hover:border-bronze"
         >
@@ -83,14 +86,14 @@ export default {
       <!-- A fixed empty count until the cart is built in Stage 4. -->
       <button
         type="button"
-        class="relative grid size-11 place-items-center"
+        class="flex items-center gap-2 min-h-11 font-semibold"
         aria-label="Cart, empty, coming soon"
         disabled
       >
         <svg
           aria-hidden="true"
           viewBox="0 0 48 48"
-          class="size-8"
+          class="size-6"
           stroke="currentColor"
           fill="none"
           stroke-width="1.7"
@@ -102,10 +105,7 @@ export default {
           <circle cx="35" cy="41" r="2.2" />
           <path d="M18 20h20" stroke="#b58c6a" />
         </svg>
-        <span
-          class="absolute -right-1 top-0 w-5 rounded-full bg-oxblood text-xs leading-5 font-bold text-paper"
-          >0</span
-        >
+        <span class="hidden md:inline">Cart</span><span class="text-sm">0</span>
       </button>
     </div>
   </header>

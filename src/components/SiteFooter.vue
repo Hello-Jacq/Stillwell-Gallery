@@ -1,18 +1,10 @@
 <template>
-  <footer id="contact" tabindex="-1" class="bg-oxblood font-bold text-paper">
-    <div class="wrap flex flex-wrap items-center justify-between gap-7 py-9">
-      <div>
-        <a href="#home" class="brand">Stillwell Gallery</a>
-        <p class="mt-2 text-sm">© 2026 Stillwell Gallery</p>
-      </div>
-      <nav aria-label="Footer" class="flex flex-wrap gap-5 text-sm">
-        <a href="#home">Home</a>
-        <a href="#gallery">Gallery</a>
-      </nav>
-      <div class="text-sm">
-        <h2>Contact</h2>
-        <p class="mt-2">hello@stillwell.example</p>
-      </div>
-    </div>
+  <footer id="contact" class="wrap">
+    <details>
+      <summary>About Stillwell &amp; Contact</summary>
+      <p>Stillwell Gallery offers fine art prints selected for the rooms you live in.</p>
+      <p>Contact <a href="mailto:hello@stillwell.example">hello@stillwell.example</a></p>
+    </details>
+    <small>© 2026 Stillwell Gallery</small>
   </footer>
 </template>

@@ -4,7 +4,7 @@ export default {
   props: { roomId: String, side: Number },
   emits: ['select'],
   data() {
-    return { rooms }
+    return { rooms, dismissed: null }
   },
   computed: {
     room() {
@@ -39,11 +39,18 @@ export default {
           v-for="art in wall.prints"
           :key="art.number"
           class="spot"
+          :class="{ dismissed: dismissed === art.number, edge: art.box[0] > 75 }"
+          @mouseenter="dismissed = null"
+          @focus="dismissed = null"
+          @keydown.esc="dismissed = art.number"
           :style="position(art.box)"
           :aria-label="art.title + ' by ' + art.artist"
           @click="$emit('select', art)"
         >
-          <span>{{ art.title }} · {{ art.artist }}</span>
+          <span class="caption"
+            ><strong>{{ art.title }}</strong
+            ><small>{{ art.artist }}</small></span
+          >
         </button>
       </div>
       <button class="arrow left-2" aria-label="Previous room" @click="move(-1)">‹</button>
@@ -51,7 +58,7 @@ export default {
     </div>
     <div class="rail wrap">
       <div class="room-info">
-        <h1 class="heading" aria-live="polite">
+        <h1 class="room-name" aria-live="polite">
           {{ room.name }}<span class="sr-only">, wall {{ side + 1 }} of 2</span>
         </h1>
         <div class="flex justify-center">
@@ -64,15 +71,15 @@ export default {
             :href="'#home/' + room.id + '/' + i"
           ></a>
         </div>
-        <div class="flex flex-wrap justify-center gap-x-5 gap-y-3">
+        <div class="prints">
           <button
             v-for="art in wall.prints"
             :key="art.number"
             class="thumb"
-            :title="art.artist"
+            :aria-label="art.title + ' by ' + art.artist"
             @click="$emit('select', art)"
           >
-            <img :src="art.image" alt="" class="mx-auto mb-2 h-12 w-16 object-contain" />
+            <img :src="art.image" alt="" class="mx-auto mb-2 h-12 w-20 object-contain" />
             {{ art.title }}<span class="artist block">{{ art.artist }}</span>
           </button>
         </div>
@@ -81,8 +88,4 @@ export default {
       <a class="btn" href="#gallery">Explore the gallery</a>
     </div>
   </section>
-  <p class="border-t border-bronze px-6 py-7 text-center text-sm">
-    Stillwell Gallery curates fine art prints for your home from the Cleveland Museum of Art’s
-    open-access collection.
-  </p>
 </template>
