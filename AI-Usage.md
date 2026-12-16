@@ -159,3 +159,42 @@ viewed without leaving the website.
 
 I successfully completed the Vite production build and
 launched the production preview.
+
+## Stage 4 — Product configuration, persistent cart and simulated checkout
+
+Proposed commit reference — Stage 4 - Add print options, persistent cart and simulated checkout
+
+Significant prompts
+
+> Let's go with your recommendations for all. Show me the desktop and mobile mockups directly in the chat before building the Stage 4 ZIP. For the checkout, I'd like the idea of the automatic cart clearing upon confirmation if it can satisfy the requirement in the assignment?
+
+> Yes, I can see them now. Let's go with your recommendations and build the Stage 4 ZIP. Take out the museum link from the header.
+
+> okay that worked. stage 3.1 is committed and pushed. lets move on to stage 4 with all our revisions incorporated.
+
+Design review — I chose the approved shopping flow, asked about clearing the cart after confirmation and requested that my Stage 3.1 revisions be carried forward. The design includes both a manual Clear Cart action and automatic clearing following confirmation.
+
+AI assistance — ChatGPT reviewed the pushed Stage 3.1 source and adapted the previous Stage 4 code to preserve the product dialog, on-site discovery, navigation and manual styling choices. ChatGPT wrote or adapted the Vue components, shopping styles, configuration grouping, localStorage logic, price calculations and simulated order process. ChatGPT tested the build and shopping interactions using Chromium, including a $353 order, reload, removal, grouping and confirmation. The discovery regression check used test data.
+
+My evaluation — ### My evaluation
+
+I implemented the revised Stage 4 files and tested the
+product configuration, matting, frame finishes, quantity
+controls and dynamic pricing.
+
+I verified cart calculations using a sample order totalling
+$353 USD. I tested adding, removing and modifying products,
+including identical configurations and different matting
+selections.
+
+I inspected localStorage using Chrome Developer Tools and
+confirmed that product selections, quantities and totals
+persisted after refreshing the browser.
+
+I tested both manual cart clearing and automatic clearing
+following simulated checkout.
+
+I also reviewed responsive layouts, keyboard accessibility
+and the production build. All tested functionality worked
+as intended. I accepted the implementation without
+requiring further revisions at this stage.

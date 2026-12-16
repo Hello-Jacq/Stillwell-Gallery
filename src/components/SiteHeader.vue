@@ -1,6 +1,7 @@
 <script>
 export default {
-  props: { page: String },
+  props: { page: String, count: Number },
+  emits: ['cart'],
   data() {
     return {
       menuOpen: false,
@@ -11,6 +12,10 @@ export default {
     }
   },
   methods: {
+    openCart() {
+      this.closeMenu()
+      this.$emit('cart')
+    },
     toggleMenu() {
       this.menuOpen = !this.menuOpen
     },
@@ -83,12 +88,13 @@ export default {
           {{ link.label }}
         </a>
       </nav>
-      <!-- A fixed empty count until the cart is built in Stage 4. -->
+
       <button
         type="button"
-        class="flex items-center gap-2 min-h-11 font-semibold"
-        aria-label="Cart, empty, coming soon"
-        disabled
+        class="cart-trigger flex items-center gap-2 min-h-11 font-semibold"
+        :aria-label="'Open cart, ' + count + (count === 1 ? ' item' : ' items')"
+        aria-haspopup="dialog"
+        @click="openCart"
       >
         <svg
           aria-hidden="true"
@@ -105,7 +111,7 @@ export default {
           <circle cx="35" cy="41" r="2.2" />
           <path d="M18 20h20" stroke="#b58c6a" />
         </svg>
-        <span class="hidden md:inline">Cart</span><span class="text-sm">0</span>
+        <span class="hidden md:inline">Cart</span><span class="text-sm">{{ count }}</span>
       </button>
     </div>
   </header>

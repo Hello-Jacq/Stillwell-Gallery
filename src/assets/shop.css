@@ -1,0 +1,195 @@
+/* Shopping and checkout */
+.studio {
+  display: grid;
+  place-items: center;
+  min-height: clamp(220px, 35vw, 490px);
+  background: linear-gradient(115deg, #c6bdab, #efe7d7 55%, #dbd0bd);
+  padding: 8%;
+}
+.frame-preview,
+.bare {
+  box-shadow: 3px 7px 14px #27150957;
+  max-width: 100%;
+}
+.frame-preview {
+  border: clamp(7px, 1vw, 14px) ridge;
+}
+.options fieldset {
+  margin-top: 1.25rem;
+}
+.options legend {
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+.choice,
+.swatch {
+  cursor: pointer;
+  position: relative;
+}
+.options input.sr-only {
+  padding: 0;
+  border: 0;
+}
+.choice input:not(:checked) + span {
+  background: transparent;
+  color: var(--color-oxblood);
+}
+.swatch {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+}
+.swatch span {
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #79594c;
+  text-align: center;
+  line-height: 30px;
+}
+.swatch input:checked + span {
+  outline: 2px solid var(--color-oxblood);
+  outline-offset: 3px;
+}
+.options input:focus-visible + span {
+  box-shadow:
+    0 0 0 6px var(--color-paper),
+    0 0 0 9px #1b5060;
+}
+button:disabled {
+  opacity: 0.5;
+}
+.order-line {
+  display: flex;
+  gap: 1rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--color-bronze);
+  overflow-wrap: anywhere;
+}
+.order-line img {
+  width: 24%;
+  height: 105px;
+  padding: 5px;
+  background: #ede6dc;
+  object-fit: contain;
+}
+.summary {
+  padding: clamp(16px, 3vw, 32px);
+  background: #f2ebde;
+  align-self: start;
+}
+.sum {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--color-bronze);
+  padding-block: 1rem;
+  font-weight: bold;
+}
+.sum strong {
+  font: 1.35rem var(--font-display);
+}
+dialog.drawer,
+dialog.clear {
+  background: var(--color-paper);
+  color: var(--color-oxblood);
+  padding: clamp(16px, 3vw, 26px);
+  width: min(100%, 440px);
+  max-width: 100%;
+}
+dialog.drawer {
+  margin: 0 0 0 auto;
+  max-height: 100dvh;
+  height: 100dvh;
+  overscroll-behavior: contain;
+}
+dialog.clear {
+  margin: auto;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.order-line strong {
+  white-space: nowrap;
+}
+.order-line img {
+  flex-shrink: 0;
+}
+.studio img {
+  display: block;
+  max-width: 100%;
+  max-height: 43vh;
+}
+.product-body {
+  align-items: start;
+}
+.artwork-panel {
+  min-width: 0;
+  position: sticky;
+  top: 0;
+}
+.options fieldset {
+  min-width: 0;
+  margin-top: 1rem;
+}
+.options .choice {
+  flex: 1;
+}
+.options .choice .btn {
+  padding-inline: 0.2rem;
+}
+.options .choice input:checked + span {
+  background: #750e24;
+  color: #faf7ef;
+}
+.options .choice span {
+  text-decoration: none;
+}
+.options .choice:hover span {
+  border-color: currentColor;
+}
+.order-line h3 {
+  line-height: 1.18;
+}
+@media (max-width: 767px) {
+  .artwork-panel {
+    position: static;
+  }
+  .studio {
+    min-height: 0;
+    padding: 6%;
+  }
+  .studio img {
+    max-height: 29vh;
+  }
+  .cart-trigger {
+    gap: 0.2rem;
+  }
+  .order-line {
+    gap: 0.6rem;
+  }
+  .order-line h3 {
+    font-size: 1.05rem;
+  }
+
+}
+@media (max-width: 375px) {
+  header .brand {
+    font-size: 1.04rem;
+  }
+  .order-line img {
+    width: 18%;
+    height: 76px;
+  }
+}
+
+/* Let the entire close row scroll with the artwork on small screens. */
+@media (max-width: 767px) {
+  .product .close {
+    position: static;
+  }
+}
