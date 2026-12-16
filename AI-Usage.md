@@ -72,3 +72,41 @@ These prompts are from the original design and setup record. The broader request
 > before applying the fix, i went through the provided checklist again in the chat. also, we need to find another middle photo, preferably from a different artist than the other two and has more color. also, i didnt think we had an ABOUT page or contact in our main navigation ... just Home Gallery and Cart... (no about, and only contact down at the bottom of that page). tabbing beyond contact goes to Find your collection button instead of menu closing. let me know of any other fixes before i download again.
 
 ChatGPT consolidated the earlier fix with the navigation correction and selected Claude Monet’s Water Lilies (Agapanthus) from the existing museum assets. It verified the museum record, updated the image, credit, alternative text and introduction, and removed the About links and header Contact link. It checked the Vite build, layout at five widths, Escape on Home and Gallery, Tab to Find your collection with the menu closed, and new-tab handling for all four credits using simulated museum responses.
+## Stage 3 — Gallery and museum search
+
+Commit reference (proposed subject) — Add interactive room tour, searchable print gallery and Cleveland CC0 search
+
+Significant user prompts, quoted from the planning and implementation conversation
+
+> Single column mobile layout. Outlined and solid buttons. Remove explore the museum. And center the collection.
+
+> Yes, let's exhaust Cleveland first and expand to other museums if necessary. Let's start with the Roman Study. Show me the actual CC0 artwork directly in the chat alongside the room mockups. Make sure the sizes we can get or are we able to get digital prints and print them any size?? At this point we just have to move forward with the assignment and we can fuss later about real integration of framing opportunities, etc.
+
+> Well, I was referring to the console itself. Being off center with the artwork. The arrangement doesn't much matter to me provided it's balanced. This looks good. Approved. And Yes I'm happy with the complete 20 print collection. Yes, let's get on with the assignment. We only have 5 working hours to complete tomorrow. I want to finish what I can here on mobile tonight. Let's not take too much more time.
+
+> Recommended for all. Go ahead and build the Stage 3 ZIP. 5 hours of time tomorrow to work on building and deploying excluding the video submission.
+
+Assistance — ChatGPT helped curate Cleveland works, generated illustrative interiors, and wrote the Stage 3 Vue Options API components, Vite configuration, styles, catalogue, search and setup guide. The brief specified Vue, Vite, npm and Tailwind. The user selected the room views, adjusted placements and navigation, approved all 20 works and chose a separate live search.
+
+Evaluation so far — The user reviewed mockups and source art before implementation. Automated checks by the assistant included a production build, Chromium interaction tests, live Monet data and simulated failed, empty and invalid responses. Direct cross-origin access failed in testing. The implementation now uses a Vite proxy and a Netlify rewrite. The assistant used the test environment’s outbound proxy for the live check. Deployment remains untested.
+
+Student review before committing — Replace this line with your own checks, what you accepted or changed and why. Align the reference above with your actual commit subject.
+
+### My evaluation
+
+I installed the Stage 3 files and successfully launched the
+application using npm run dev. I reviewed the homepage in
+desktop and smaller browser windows and compared the
+implementation against the previously approved mockups.
+
+I identified several discrepancies, including excessive
+whitespace around the room imagery, underlined artwork
+titles, prominent museum navigation and the presentation
+of artwork information on hover.
+
+I requested a more immersive experience, separate lines
+for artwork titles and artist names, and minimal external
+museum references while maintaining assignment compliance.
+
+I decided to address these design discrepancies in a
+separate revision before implementing the shopping cart.
