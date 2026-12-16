@@ -134,4 +134,28 @@ Additional prompt
 
 > nav buttons on mobile should still be centered  (not at the bottom), i thought our footer was red wasnt it?
 
+
+NOTES: 
 I identified two differences in the mobile screenshot. ChatGPT restored the oxblood footer with ivory text, centred the arrows vertically and used narrow visual controls beside the outer frames on two walls.
+During manual testing, I identified insufficient separation between the room perspective controls and the interactive artwork thumbnails. I requested increased spacing to reduce accidental selections and improve usability - manually fixed.  I retained the original visual diameter of the dots while increasing their interactive target areas.
+
+I reviewed the revised implementation against my approved
+mockups and tested the gallery filtering, sorting, search,
+product selection, dynamic pricing and state preservation.
+
+I manually added the Tailwind gap-3 utility to improve
+consistency between the gallery action buttons and filter
+controls.
+
+I identified an image cropping issue, insufficient spacing
+between perspective controls and artwork thumbnails, and
+inconsistent room navigation styling. I requested targeted
+CSS guidance to address these issues.
+
+I verified that the live Cleveland Museum of Art API
+returned a successful HTTP 200 response using Chrome
+Developer Tools and confirmed that artwork could be
+viewed without leaving the website.
+
+I successfully completed the Vite production build and
+launched the production preview.
