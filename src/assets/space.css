@@ -38,7 +38,7 @@
   header #navigation a:nth-child(2) {
     margin-right: auto;
   }
-  header #navigation a:last-child {
+  header #navigation a:nth-child(3) {
     margin-left: auto;
   }
 }
@@ -81,4 +81,11 @@
 }
 .wall-tool canvas.marking {
   cursor: crosshair;
+}
+
+/* Keep the added Discover link clear of the centred wordmark on small desktops. */
+@media (min-width: 960px) and (max-width: 1023px) {
+  header #navigation a {
+    padding-inline: 0.5rem;
+  }
 }

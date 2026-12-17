@@ -167,7 +167,7 @@ export default {
 </script>
 <template>
   <a class="skip" href="#main" @click.prevent="$refs.main.focus()">Skip to content</a>
-  <SiteHeader :page="page === 'discover' ? 'gallery' : page" :count="count" @cart="openCart()" />
+  <SiteHeader :page="page" :count="count" @cart="openCart()" />
   <p v-if="warning" class="p-4 text-center" role="alert">{{ warning }}</p>
   <main id="main" ref="main" tabindex="-1" class="min-h-[70vh]">
     <HomePage v-if="page === 'home'" :room-id="roomId || 'drawing'" :side="side" @select="show" />

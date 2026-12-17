@@ -8,13 +8,13 @@
 4. After the checks below, stop the dev server with Ctrl+C and run npm run build. Run npm run preview to test the production build. Do not open index.html directly.
 5. Record your own observations in AI-Usage.md in the same commit. Use VS Code Source Control to review, stage, commit and push. Check that neither dist nor node_modules appears. Suggested commit message — Add interactive room tour, searchable print gallery and Cleveland CC0 search
 
-## Quick acceptance test
+## Quick acceptance test ***NOTE: at the end of stage 5, I realized this section I was testing, but not filling out the README.md - filling out now as all tests were passing before moving onward.
 
-- [ ] Home opens the Drawing Room. Side arrows switch rooms, dots switch walls. Check the ten views. Focus and activate a frame or its matching thumbnail. Close with Escape.
-- [ ] Shop this room shows all six Drawing Room works, even from the single Monet wall. Explore the gallery shows 20. Search Piranesi for one result. Try a room filter and artist sorting. Clear a search with no matches.
-- [ ] Choose options opens details and sheet sizes. Wall preview returns to the matching room and wall. Prices start at USD 35. The popup does not calculate size prices yet.
-- [ ] In Museum search try Monet. Check Network for /museum-search, the CC0 results and a working museum link. Test a nonsense term, then DevTools Offline and retry. Restore Online. Search requires internet, but the curated works are served from this project.
-- [ ] Check 390px and desktop widths, menu Escape and focus return, skip link, browser Back, touch and keyboard controls.
+- [ x] Home opens the Drawing Room. Side arrows switch rooms, dots switch walls. Check the ten views. Focus and activate a frame or its matching thumbnail. Close with Escape.
+- [ x] Shop this room shows all six Drawing Room works, even from the single Monet wall. Explore the gallery shows 20. Search Piranesi for one result. Try a room filter and artist sorting. Clear a search with no matches.
+- [ x] Choose options opens details and sheet sizes. Wall preview returns to the matching room and wall. Prices start at USD 35. The popup does not calculate size prices yet.
+- [ x] In Museum search try Monet. Check Network for /museum-search, the CC0 results and a working museum link. Test a nonsense term, then DevTools Offline and retry. Restore Online. Search requires internet, but the curated works are served from this project.
+- [ x] Check 390px and desktop widths, menu Escape and focus return, skip link, browser Back, touch and keyboard controls.
 - [ ] Confirm the production build. On Netlify use npm run build and publish dist at the site root. Keep public/_redirects. Confirm live search on the public URL before recording. Other hosts need an equivalent proxy rule.
 
 ## Explain the code

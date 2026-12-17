@@ -8,6 +8,7 @@ export default {
       links: [
         { label: 'Home', href: '#home' },
         { label: 'Gallery', href: '#gallery' },
+        { label: 'Discover', href: '#gallery/discover' },
         { label: 'In Your Space', href: '#space' },
       ],
     }
@@ -82,7 +83,7 @@ export default {
           v-for="link in links"
           :key="link.href"
           :href="link.href"
-          :aria-current="link.href === '#' + page ? 'page' : undefined"
+          :aria-current="link.href === (page === 'discover' ? '#gallery/discover' : '#' + page) ? 'page' : undefined"
           @click="closeMenu"
           class="border-b-2 border-transparent px-3 py-3 text-sm font-semibold hover:border-bronze"
         >

@@ -1,11 +1,53 @@
 # Stillwell Gallery — AI usage
 
+## Commit guide and retrospective corrections · 16 December 2026
+
+This guide was prepared with ChatGPT during completion. It links the original revisions. The current copy replaces unfilled instructions with evidence from the stage notes and chat. Earlier evaluations below include AI-drafted wording. [Review notes](README/Review.md) distinguish personal reports, checked items, approvals and assistant tests.
+
+**Commits 5, 6 and 7 did not update this file.** All three retained the same log as commit 4. These entries document the omissions now. They do not satisfy the original timing requirement. No past commit was changed. The original prompts are retained below where available. Missing prompts have not been reconstructed as quotations.
+
+| # | Commit and actual subject | Work, assistance and review | Historical file |
+|---|---|---|---|
+| 1 | [4efda9f](https://github.com/Hello-Jacq/Stillwell-Gallery/commit/4efda9f63d3d5ab21a333d2d255145596c2408ac) · initialCommitFilesImportedAndRenamedSeeAIUsageNextCommit | Imported the AI-assisted Vue foundation. I requested a fresh Stage 1 package so I could review changes incrementally and keep the approved reference. | [Log at 1](https://github.com/Hello-Jacq/Stillwell-Gallery/blob/4efda9f63d3d5ab21a333d2d255145596c2408ac/AI-Usage.md) |
+| 2 | [3e0120e](https://github.com/Hello-Jacq/Stillwell-Gallery/commit/3e0120e95db4ec703f9e5d819223491aaf0aece6) · stage1-RanCommandsFromREADMEUpdatedAIUsage | Ran the setup commands and recorded filename cleanup. ChatGPT explained the PowerShell preview. The Stage 1 checklist records four visual checks. The preview command alone does not rename files. | [Log at 2](https://github.com/Hello-Jacq/Stillwell-Gallery/blob/3e0120e95db4ec703f9e5d819223491aaf0aece6/AI-Usage.md) |
+| 3 | [21d9008](https://github.com/Hello-Jacq/Stillwell-Gallery/commit/21d9008e2953fd34bba8cc3a0775e9ef69db97b6) · uploadsAndGalleryLabelCheckStillNeedsReview | Added the responsive homepage and component files. I reviewed the Gallery label and later requested corrections to navigation and artwork. | [Log at 3](https://github.com/Hello-Jacq/Stillwell-Gallery/blob/21d9008e2953fd34bba8cc3a0775e9ef69db97b6/AI-Usage.md) |
+| 4 | [dde1129](https://github.com/Hello-Jacq/Stillwell-Gallery/commit/dde1129cb351a40190dbda8331a0a821e3956bf3) · stage2-Build responsive homepage, header, footer and Vue navigation | Revised navigation and artwork after I reported failed Escape focus and an open menu after tabbing away. ChatGPT supplied the fix. The subsequent retest is recorded in commit 7. | [Log at 4](https://github.com/Hello-Jacq/Stillwell-Gallery/blob/dde1129cb351a40190dbda8331a0a821e3956bf3/AI-Usage.md) |
+| 5 | [c477b0e](https://github.com/Hello-Jacq/Stillwell-Gallery/commit/c477b0e4584d7df33b94559d76a39dd286a9034f) · stage2.1 - Configure .gitignore, remove tracked dependencies and update documentation | **Retrospective correction.** Added ignore rules and removed tracked dependencies. I reviewed Source Control and confirmed the push. ChatGPT assisted with pre-commit review. The exact authorship of each ignore rule is unverified. | [Log at 5](https://github.com/Hello-Jacq/Stillwell-Gallery/blob/c477b0e4584d7df33b94559d76a39dd286a9034f/AI-Usage.md) |
+| 6 | [0622dff](https://github.com/Hello-Jacq/Stillwell-Gallery/commit/0622dff6a64cd6d5d56c0f8b13472d1997dd856b) · stage2.2 - Remove tracked production build files and update Stage 2 documentation | **Retrospective correction.** Removed generated dist files. ChatGPT advised removing tracked build output and suggested the commit subject. The next commit contains the checklist changes mentioned in this subject. | [Log at 6](https://github.com/Hello-Jacq/Stillwell-Gallery/blob/0622dff6a64cd6d5d56c0f8b13472d1997dd856b/AI-Usage.md) |
+| 7 | [be69982](https://github.com/Hello-Jacq/Stillwell-Gallery/commit/be699820799699671611ef62528bf767468c72ea) · readme updates including testing | **Retrospective correction.** Updated the two Stage 2 checklists. ChatGPT supplied the original testing instructions. The annotations record review of the menu, focus behaviour, artwork and build. Separate AI involvement in marking the boxes is unverified. | [Log at 7](https://github.com/Hello-Jacq/Stillwell-Gallery/blob/be699820799699671611ef62528bf767468c72ea/AI-Usage.md) |
+| 8 | [15451fc](https://github.com/Hello-Jacq/Stillwell-Gallery/commit/15451fc10d24e61ec1d3abe76714d45aaf76e0c5) · Stage 3 - Implement interactive room tours, searchable gallery and Cleveland Museum API integration | Integrated the AI-assisted room tours, catalogue and API. I reviewed the result and requested revisions to spacing, labels and museum navigation before the cart. | [Log at 8](https://github.com/Hello-Jacq/Stillwell-Gallery/blob/15451fc10d24e61ec1d3abe76714d45aaf76e0c5/AI-Usage.md) |
+| 9 | [a232e86](https://github.com/Hello-Jacq/Stillwell-Gallery/commit/a232e867a17ffc8bb7d491568643baf006d80d23) · stage 3.1 - Refine immersive room layouts, artwork interactions, gallery navigation and product presentation | Applied the assisted Stage 3.1 component and layout changes. I compared the rendered design with the approved mockups and requested mobile revisions. | [Log at 9](https://github.com/Hello-Jacq/Stillwell-Gallery/blob/a232e867a17ffc8bb7d491568643baf006d80d23/AI-Usage.md) |
+| 10 | [8b094df](https://github.com/Hello-Jacq/Stillwell-Gallery/commit/8b094df653b72cb50f7c6af755ab4b8e897db350) · Stage 3.1 - Refine immersive room layouts, artwork interactions, gallery navigation and product presentation | Follow-up CSS and Gallery changes. The existing evaluation records my gap-3 edit. I reported passing Gallery and Product View tests and reviewed live results. | [Log at 10](https://github.com/Hello-Jacq/Stillwell-Gallery/blob/8b094df653b72cb50f7c6af755ab4b8e897db350/AI-Usage.md) |
+| 11 | [d2d8461](https://github.com/Hello-Jacq/Stillwell-Gallery/commit/d2d8461bf93de8bae74c76cfcc0c4a8800655594) · Stage 4 - Add print options, persistent cart and simulated checkout | Added the assisted product, cart and checkout flow. I approved desktop and mobile mockups and requested clearing on confirmation. I reported that the Stage 4 checks worked. | [Log at 11](https://github.com/Hello-Jacq/Stillwell-Gallery/blob/d2d8461bf93de8bae74c76cfcc0c4a8800655594/AI-Usage.md) |
+| 12 | [e43985b](https://github.com/Hello-Jacq/Stillwell-Gallery/commit/e43985b35e00f57f4d4227c09065e05fc13e8050) · Stage 5 - Implement interactive HTML5 Canvas wall preview, local photo uploads, artwork positioning and PNG export | Added the assisted Canvas implementation. I selected defaults and export behaviour, reviewed uploads and identified the scale limitation. Stage 5 is the baseline for completion. | [Log at 12](https://github.com/Hello-Jacq/Stillwell-Gallery/blob/e43985b35e00f57f4d4227c09065e05fc13e8050/AI-Usage.md) |
+
+### Additional recovered prompt excerpts
+
+Stage 1 · Remove Filename Numbers
+
+> fast way to remove all my file names each time i populate them they add (#)'s
+
+> explain that code line for line
+
+Stage 2 cleanup · Review Before Commit
+
+> i commit and push over in the source control instead of the command prompt. ill do that now
+
+> noticed this... should i commit and push these changes - and if so - what should my message be?
+
+Stage 3 · Room and wall controls, recovered from the AI usage supplement
+
+> Also revisit the navigation. Put the little arrows back either side of the page to switch between rooms and little dots under the room name and above the print names featured To switch between views of the same room. Remove the text change views. Ask any questions before mocking
+
+I chose separate controls for rooms and perspectives. I reviewed the arrangement of furniture and artwork and approved the expanded 20-work collection.
+
+
 ## Stage 1
 
-- Commit reference (use the exact commit message) — [fill in before committing]
+Commits 1–2 · 4efda9f and 3e0120e
 - Work — Set up the Stillwell Gallery introduction with Vue, Vite and Tailwind CSS.
 - AI assistance — ChatGPT prepared the scaffold, configured local fonts and colours, checked the font licences and simplified the first screen and documentation.
-- My evaluation — [Describe what you tested and what you kept, changed or rejected.]
+- Later clarification from READMEs1.md — The heading, introduction, palette and mobile/desktop fit were checked. My original setup note follows.
 SIDE NOTE: It took more than a few attempts to get to this point, but becasue of this, I found a cool powershell command    -WhatIf    allowing me do try scenarios before running them. I remove this peice when I am ready to run the command. 
 In this instance, it was: 
 
@@ -31,12 +73,12 @@ Rename-Item -NewName {
 
 ## Stage 2 — Responsive homepage and navigation
 
-- Proposed commit message — `Build responsive homepage, header, footer and Vue navigation`. Update this reference if the actual message differs.
+Commits 3–4 · 21d9008 and dde1129
 - Work — Replaced the introduction with a single-page homepage, responsive navigation, a local artwork collection, About section and footer.
 - AI assistance — ChatGPT reviewed the assignment and approved Modern Oxblood reference, adapted the existing design, artwork, room image and fine-line cart, wrote the Vue Options API components and styles, and prepared the instructions and both ZIPs. The room background was generated previously. The three artwork images are museum reproductions.
 - Decisions — Use Gallery for the combined collection and future shop. Add About and Contact links to reach the requested sections. The cart is disabled. Live search, shopping and Canvas remain for later stages.
 - AI checks — Built with Vite and tested in headless Chromium at 320, 390, 768, 1024 and 1440 CSS pixels. Checked page width, image loading, source credit visibility, internal link targets, skip link, Gallery navigation and mobile menu keyboard behaviour. Adjusted the narrow-screen headline and restored the approved cart graphic before retesting.
-- My evaluation — [Before committing, record what you tested, the results, what you kept or changed and why.]
+- Later clarification — I flagged the menu behaviour, requested a different middle work and clarified which links belonged in the header. The initial Escape test failed. See the follow-up below.
 
 ### Stage 2 prompts
 
@@ -58,10 +100,10 @@ These prompts are from the original design and setup record. The broader request
 
 ### Stage 2 keyboard and external link review
 
-- Commit reference — [Use the actual commit message if committing separately, or keep this under the existing Stage 2 entry.]
+- Implementation in dde1129. Recorded retest in be69982.
 - Work and AI assistance — ChatGPT reproduced the open menu remaining visible after Tab left the header. It updated SiteHeader.vue to close the menu when focus leaves the header and HomePage.vue to open museum credits in new tabs with an external link indicator and screen reader notice.
 - AI testing — The Vite build passed. In Chromium at 390px with and without touch emulation, Escape restored button focus from each original menu link. The menu was closed by the time focus reached the first museum credit. All four credits opened separate tabs with simulated museum responses. The exact state of my Chrome DevTools session was not observed.
-- My evaluation — works! [Record your browser retest and what you kept or changed.]
+- Original evaluation — works! The later checked retest covers Escape, Tab, Enter, source links and the build.
 
 #### Debugging prompts
 
@@ -74,7 +116,7 @@ These prompts are from the original design and setup record. The broader request
 ChatGPT consolidated the earlier fix with the navigation correction and selected Claude Monet’s Water Lilies (Agapanthus) from the existing museum assets. It verified the museum record, updated the image, credit, alternative text and introduction, and removed the About links and header Contact link. It checked the Vite build, layout at five widths, Escape on Home and Gallery, Tab to Find your collection with the menu closed, and new-tab handling for all four credits using simulated museum responses.
 ## Stage 3 — Gallery and museum search
 
-Commit reference (proposed subject) — Add interactive room tour, searchable print gallery and Cleveland CC0 search
+Commit 8 · 15451fc
 
 Significant user prompts, quoted from the planning and implementation conversation
 
@@ -90,7 +132,7 @@ Assistance — ChatGPT helped curate Cleveland works, generated illustrative int
 
 Evaluation so far — The user reviewed mockups and source art before implementation. Automated checks by the assistant included a production build, Chromium interaction tests, live Monet data and simulated failed, empty and invalid responses. Direct cross-origin access failed in testing. The implementation now uses a Vite proxy and a Netlify rewrite. The assistant used the test environment’s outbound proxy for the live check. Deployment remains untested.
 
-Student review before committing — Replace this line with your own checks, what you accepted or changed and why. Align the reference above with your actual commit subject.
+
 
 ### My evaluation
 
@@ -113,7 +155,7 @@ separate revision before implementing the shopping cart.
 
 ### Stage 3.1 • Design review and correction
 
-Proposed combined commit reference — Add interactive rooms and searchable gallery with on-site artwork details
+Commits 9–10 · a232e86 and 8b094df
 
 Significant prompts
 
@@ -162,7 +204,7 @@ launched the production preview.
 
 ## Stage 4 — Product configuration, persistent cart and simulated checkout
 
-Proposed commit reference — Stage 4 - Add print options, persistent cart and simulated checkout
+Commit 11 · d2d8461
 
 Significant prompts
 
@@ -176,7 +218,7 @@ Design review — I chose the approved shopping flow, asked about clearing the c
 
 AI assistance — ChatGPT reviewed the pushed Stage 3.1 source and adapted the previous Stage 4 code to preserve the product dialog, on-site discovery, navigation and manual styling choices. ChatGPT wrote or adapted the Vue components, shopping styles, configuration grouping, localStorage logic, price calculations and simulated order process. ChatGPT tested the build and shopping interactions using Chromium, including a $353 order, reload, removal, grouping and confirmation. The discovery regression check used test data.
 
-My evaluation — ### My evaluation
+### My evaluation
 
 I implemented the revised Stage 4 files and tested the
 product configuration, matting, frame finishes, quantity
@@ -201,7 +243,7 @@ requiring further revisions at this stage.
 
 ## Stage 5 — In Your Space
 
-Proposed commit subject — Add interactive Canvas wall preview with private photos and branded PNG export
+Commit 12 · e43985b
 
 ### Significant prompts
 
@@ -263,3 +305,50 @@ representation.
 
 I accepted the Stage 5 implementation for the purposes of
 this assignment, with the scaling limitation documented.
+
+
+## Stage 6 — Assignment completion
+
+Commit reference — Stage 6 - Complete assignment navigation, documentation and deployment preparation
+
+### Significant prompts
+
+> now after running that exercise of Starling Gallery how would you complete the current project to finish quickly and effectively as possible to satisfy assignment requirements without stripping all the features adn starting from scratch. how would we walk through to the end of the assignment and be on to the video submission right away
+
+> okay i haven't implemented stage 6 yet. everything is the same as what's currently on github. lets go ahead and prepare the final completion zip
+>
+> - Document the missed entries transparently as retrospective corrections.
+>
+> assist with verifying what tests i ran in the chat and accepted vs what is in the read mes/ai documentation that i would have signed off on... or were they different?  need to ensure i make the most of the ai documentation and what Ive done, but not recorded properly. assist please with referencing our chats and what was approved.
+>
+> okay to the discover link.
+
+### Assistance and decisions
+
+I chose to preserve Stage 5 and approved Discover so the required API section is reachable directly through the main menu. I asked for transparent corrections to earlier documentation. ChatGPT reviewed the rubric, commit history, available chat records and stage files, prepared the README and evidence comparison, and edited the shared navigation, active-page handling and header spacing. This completion step excludes the uninstalled pricing and sizing proposal.
+
+### Assistant verification
+
+ChatGPT ran npm ci and a Vite 8.4.2 production build with the Stage 5 source and packaged assets. In local Chromium preview, Discover and the return to Gallery selected the correct active link at 11 widths from 320 to 1440 CSS pixels. The mobile menu closed on selection and Escape returned focus. Live search showed its error message because the local proxy could not resolve the museum host. The subsequent public check is recorded below.
+
+### Student review
+
+I approved the Discover link and kept the existing Stage 5 features. I renamed README-Update.md to READMEs2.1.md to keep the stage notes in order. ChatGPT identified the relative link in Review.md and updated it in the completion commit.
+
+I ran npm run build. Vite transformed 26 modules and completed the production build in 1.24 seconds. I deployed the dist folder to Netlify. ChatGPT found that the site initially required a team login. I made it public and confirmed access in an incognito window. ChatGPT independently checked the public Discover page and saw 12 results for Monet.
+
+I reported that all items in the final acceptance checklist passed on the deployed site. I checked the room arrows and perspective dots, searched for Monet and opened a result, moved artwork, uploaded a photo and downloaded a PNG. I tested Gallery search, filters and sorting, added products, changed quantities and removed items. I confirmed that the cart survived a refresh and that clearing it removed the saved cart. I also checked the mobile menu, Canvas, API and shopping flow. I accepted the update for submission with the previously documented limitation on room scale.
+
+### Follow-up prompts and assistance
+
+> im renaming readme-update to readmes2.1 (to be in correct order) i dont see start-here.md
+
+> okay lets go i got less than an hour to complete and submit my video
+
+> [https://candid-salmiakki-3780ba.netlify.app/#gallery](https://candid-salmiakki-3780ba.netlify.app/#gallery) build output?
+
+> website is public and confirmed through igcognito browser
+
+> all passed. lets get the AI-Usage.md updated, commit and push and move on to the video walkthrough.
+
+ChatGPT provided a deployment checklist, explained the build output, diagnosed the access issue, and prepared the final evaluation from my reported results. I asked ChatGPT to commit and push. The GitHub integration returned a permissions error before it created a commit. ChatGPT prepared the updated documentation for a manual commit and helped organize the video walkthrough.
